@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS GRID</title>
+    <style>
+        /* Purple & White color system, grid untouched */
+        body {
+            background: linear-gradient(135deg, #f8f8ff 0%, #eae2f8 100%);
+            display: grid;
+            color: #2d0036;
+            font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
+        }
+
+        .header {
+            background: linear-gradient(90deg, #7c3aed 0%, #f8f8ff 100%);
+            box-shadow: 0 4px 24px rgba(124, 58, 237, 0.10);
+            border-bottom: 1px solid #eae2f8;
+        }
+
+        .brd {
+            font-family: "Dancing Script", cursive;
+            font-size: 2.5rem;
+            letter-spacing: 2px;
+            color: #fff;
+            text-shadow: 0 4px 16px rgba(124, 58, 237, 0.18);
+            margin-left: 10px;
+        }
+
+        .nav ul {
+            gap: 24px;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav ul li a {
+            font-weight: 500;
+            padding: 8px 20px;
+            border-radius: 24px;
+            background: rgba(255,255,255,0.12);
+            color: #7c3aed;
+            transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+            box-shadow: 0 2px 8px rgba(124,58,237,0.04);
+        }
+
+        .nav ul li a:hover {
+            background: #fff;
+            color: #a685e2;
+            box-shadow: 0 4px 16px rgba(124,58,237,0.10);
+        }
+
+        .main-content {
+            border-radius: 24px;
+            box-shadow: 0 8px 32px rgba(124, 58, 237, 0.10);
+            background: #fff;
+            padding: 18px 10px 10px 10px;
+        }
+
+        .ab {
+            background: linear-gradient(90deg, #eae2f8 0%, #f8f8ff 100%);
+            border-radius: 18px;
+            box-shadow: 0 4px 16px rgba(124, 58, 237, 0.06);
+            padding: 18px 20px;
+        }
+
+        .ab h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #7c3aed;
+            margin-bottom: 8px;
+        }
+
+        .ab p {
+            font-size: 1.15rem;
+            color: #4b006e;
+            margin-bottom: 0;
+        }
+
+        .lg {
+            background: linear-gradient(120deg, #f8f8ff 0%, #eae2f8 100%);
+            border-radius: 18px;
+            box-shadow: 0 4px 16px rgba(124, 58, 237, 0.10);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+        }
+
+        .lg img {
+            max-width: 100%;
+            border-radius: 18px;
+            box-shadow: 0 8px 32px rgba(124, 58, 237, 0.18);
+        }
+
+        .pr1, .pr2, .pr3 {
+            background: linear-gradient(120deg, #f8f8ff 0%, #eae2f8 100%);
+            border-radius: 16px;
+            box-shadow: 0 2px 12px rgba(124, 58, 237, 0.07);
+            transition: transform 0.18s, box-shadow 0.18s;
+            padding: 16px 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .pr1:hover, .pr2:hover, .pr3:hover {
+            transform: translateY(-6px) scale(1.04);
+            box-shadow: 0 12px 32px rgba(124, 58, 237, 0.13);
+        }
+
+        .product-img {
+            width: 100px;
+            height: 100px;
+            border-radius: 14px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 16px rgba(124, 58, 237, 0.10);
+            object-fit: cover;
+        }
+
+        .product-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: #7c3aed;
+            text-align: center;
+        }
+
+        .product-price {
+            color: #a685e2;
+            font-size: 1.08rem;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .buy-btn {
+            background: linear-gradient(90deg, #7c3aed 0%, #a685e2 100%);
+            color: #fff;
+            border: none;
+            padding: 10px 28px;
+            border-radius: 24px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1.08rem;
+            box-shadow: 0 2px 8px rgba(124, 58, 237, 0.10);
+            transition: background 0.2s, box-shadow 0.2s, transform 0.15s;
+        }
+
+        .buy-btn:hover {
+            background: linear-gradient(90deg, #a685e2 0%, #7c3aed 100%);
+            box-shadow: 0 6px 24px rgba(124, 58, 237, 0.18);
+            transform: scale(1.05);
+        }
+
+        .sr1, .sr2, .sr3, .sr4, .sr5, .sr6, .sr7 {
+            border-radius: 14px;
+            background: linear-gradient(90deg, #f8f8ff 0%, #eae2f8 100%);
+            box-shadow: 0 2px 8px rgba(124, 58, 237, 0.05);
+            padding: 18px 12px;
+            margin-bottom: 0;
+        }
+
+        .service-title {
+            font-size: 1.08rem;
+            font-weight: 700;
+            color: #7c3aed;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .service-desc {
+            color: #4b006e;
+            font-size: 1rem;
+            margin-bottom: 0;
+        }
+
+        .ft {
+            background: linear-gradient(90deg, #a685e2 0%, #f8f8ff 100%);
+            border-radius: 14px;
+            font-size: 1.08rem;
+            color: #2d0036;
+            box-shadow: 0 2px 8px rgba(124, 58, 237, 0.06);
+            padding: 16px 0;
+            margin-top: 10px;
+        }
+
+        .sidebar {
+            background: linear-gradient(135deg, #7c3aed 0%, #a685e2 100%);
+            border-radius: 22px;
+            box-shadow: 0 8px 32px rgba(124, 58, 237, 0.18);
+            padding: 18px 14px;
+        }
+
+        .sidebar h2 {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 18px;
+            letter-spacing: 1px;
+        }
+
+        .sidebar ul {
+            padding-left: 0;
+            list-style: none;
+            margin-bottom: 18px;
+        }
+
+        .sidebar ul li {
+            margin-bottom: 10px;
+        }
+
+        .sidebar ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 18px;
+            border-radius: 18px;
+            transition: background 0.2s, color 0.2s;
+            display: block;
+            background: rgba(255,255,255,0.10);
+        }
+
+        .sidebar ul li a:hover {
+            background: #fff;
+            color: #7c3aed;
+        }
+
+        .sidebar-info, .sidebar-news {
+            margin-top: 24px;
+            background: rgba(255,255,255,0.14);
+            border-radius: 16px;
+            padding: 14px 12px;
+            box-shadow: 0 2px 8px rgba(124, 58, 237, 0.08);
+        }
+
+        .sidebar-info h3, .sidebar-news h3 {
+            color: #fff;
+            font-size: 1.12rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .sidebar-info p, .sidebar-news ul li {
+            color: #ede9fe;
+            font-size: 1rem;
+            margin-bottom: 6px;
+        }
+
+        .sidebar-news ul {
+            padding-left: 0;
+            list-style: none;
+        }
+
+        .sidebar-news ul li a {
+            color: #ede9fe;
+            text-decoration: underline;
+            font-size: 0.99rem;
+            transition: color 0.2s;
+        }
+
+        .sidebar-news ul li a:hover {
+            color: #fff;
+        }
+
+        /* Responsive tweaks */
+        @media (max-width: 900px) {
+            .main-content, .sidebar {
+                border-radius: 14px;
+                padding: 10px 4px;
+            }
+            .header {
+                height: auto;
+                grid-template-columns: 1fr;
+                grid-template-areas: "brd" "nav";
+            }
+            .nav ul {
+                gap: 12px;
+            }
+        }
+        @media (max-width: 600px) {
+            .brd {
+                font-size: 1.5rem;
+            }
+            .main-content {
+                padding: 6px 2px;
+            }
+            .sidebar {
+                padding: 8px 4px;
+            }
+        }
+        main {
+        height: calc(100vh - 80px);
+        background-color: rgb(230, 251, 215);
+        top: 80px;
+        position: relative;
+
+        /* grid style */
+        display: grid;
+        grid-template-columns: repeat(8, 1fr);
+        grid-template-rows: repeat(4, 1fr);
+        gap: 10px;
+        padding: 10px;
+    }
+
+    .sidebar h2 {
+        margin: 0;
+    }
+
+    .sidebar,
+    .column1,
+    .column2,
+    .column3,
+    .column4,
+    .column5,
+    .column6{
+        padding: 10px;
+        font-size: 30px;
+        text-align: center;
+    }
+    .sidebar h2{
+        margin: 0;
+    }
+    .sidebar {
+        background-color: lightseagreen;
+        padding: 10px;
+        grid-column: 1/3;
+        grid-row: span 14;
+        justify-content: space-between;
+    }
+
+    .ab {
+        background-color: lightcoral;
+        grid-column: 3/6;
+        grid-row: span 1;
+    }
+
+    .lg {
+        background-color: lightseagreen;
+        grid-column: 6/9;
+        grid-row: span 2;
+    }
+
+    .pr1 {
+        background-color: lightblue;
+        grid-column: 3/6;
+        grid-row: span 1;
+    }
+
+    .pr2 {
+        background-color: lightgreen;
+        grid-column: 3/10;
+        grid-row: span 10;
+    }
+
+    .pr3 {
+        background-color: lightsteelblue;
+        grid-column: 3/7;
+        grid-row: span 2;
+    }
+
+    .sr6 {
+        background-color: lightslategray;
+        grid-column: 7/9;
+        grid-row: span 2;
+    }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <h1 class="brd">ShopEase</h1>
+        <nav class="nav">
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Shop</a></li>
+                <li><a href="#">Deals</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="main-content mc">
+            <div class="ab">
+                <h2>Welcome to ShopEase</h2>
+                <p>Your one-stop shop for the latest electronics, fashion, and home essentials. Enjoy fast delivery, secure
+                    payments, and unbeatable deals every day!</p>
+            </div>
+            <div class="lg">
+                <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=400&q=80"
+                    alt="Featured Product">
+            </div>
+
+            <div class="pr1">
+                <img class="product-img"
+                    src="https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=80&q=80"
+                    alt="Smartphone">
+                <span class="product-title">Smartphone X200</span>
+                <span class="product-price">₦120,000</span>
+                <button class="buy-btn">Buy Now</button>
+            </div>
+            <div class="pr2">
+                <img class="product-img"
+                    src="https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=80&q=80"
+                    alt="Headphones">
+                <span class="product-title">Wireless Headphones</span>
+                <span class="product-price">₦25,000</span>
+                <button class="buy-btn">Buy Now</button>
+            </div>
+            <div class="pr3">
+                <img class="product-img"
+                    src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=80&q=80"
+                    alt="Sneakers">
+                <span class="product-title">Classic Sneakers</span>
+                <span class="product-price">₦18,500</span>
+                <button class="buy-btn">Buy Now</button>
+            </div>
+
+            <div class="sr1">
+                <span class="service-title">Free Shipping</span>
+                <p class="service-desc">On orders over ₦50,000 nationwide.</p>
+            </div>
+            <div class="sr2">
+                <span class="service-title">24/7 Support</span>
+                <p class="service-desc">Our team is here to help you anytime.</p>
+            </div>
+            <div class="sr3">
+                <span class="service-title">Easy Returns</span>
+                <p class="service-desc">Hassle-free returns within 7 days.</p>
+            </div>
+            <div class="sr4">
+                <span class="service-title">Secure Payment</span>
+                <p class="service-desc">Pay safely with multiple options.</p>
+            </div>
+            <div class="sr5">
+                <span class="service-title">Customer Reviews</span>
+                <p class="service-desc">"Great shopping experience! Fast delivery and quality products." <br><em>- Ada, Ilorin</em></p>
+            </div>
+            <div class="sr6">
+                <span class="service-title">Top Brands</span>
+                <p class="service-desc">Shop the latest from Samsung, Nike, Apple, HP, and more trusted brands.</p>
+            </div>
+            <div class="sr7">
+                <span class="service-title">Gift Cards</span>
+                <p class="service-desc">Surprise loved ones with ShopEase gift cards for any occasion.</p>
+            </div>
+            <footer class="ft">
+                <p>&copy; 2024 ShopEase. | All rights reserved.</p>
+            </footer>
+        </section>
+
+        <aside class="sidebar as">
+            <h2>Quick Links</h2>
+            <ul>
+                <li><a href="#">Dashboard</a></li>
+                <li><a href="#">Orders</a></li>
+                <li><a href="#">Wishlist</a></li>
+                <li><a href="#">Help Center</a></li>
+            </ul>
+            <div class="sidebar-info">
+                <h3>Contact Us</h3>
+                <p>Email: support@shopease.com</p>
+                <p>Phone: +234 800 123 4567</p>
+            </div>
+            <div class="sidebar-news">
+                <h3>Latest News</h3>
+                <ul>
+                    <li><a href="#">Mega Sale: Up to 50% Off!</a></li>
+                    <li><a href="#">New Arrivals: Smart Gadgets</a></li>
+                    <li><a href="#">Holiday Shipping Update</a></li>
+                </ul>
+            </div>
+        </aside>
+    </main>
+</body>
+
+</html>

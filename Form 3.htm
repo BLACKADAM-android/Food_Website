@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registration Form</title>
+  <style>
+       * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family:  sans-serif;
+      background-color: #f4f4f4;
+      margin: 0;
+      /* padding: 20px; */
+      background-image: url(Asset/Garden.jpg);
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      /* background-color: #fff; */
+      background-image: url(Asset/Artistry.jpg);
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    form {
+      display: grid;
+      flex-direction: column;
+    }
+
+    label .phone{
+      margin-bottom: 10px;
+      margin-top: 10px;
+      padding: 10px;
+      font-weight: 100;
+      color: #555;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    select {
+      padding: 10px;
+      margin-bottom: 10px;
+      margin-top: 10px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 16px;
+      width: 100%;
+    }
+
+    button {
+      padding: 12px;
+      background-color: indigo;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      font-size: 16px;
+      cursor: pointer;
+      
+    }
+
+    button:hover {
+      background-color: darkblue;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+    <img src="Asset/Squad.ico Logo.ico" alt="Squad">
+  <div class="container">
+    <h2>Registration Form</h2>
+    <form action="#" method="POST" id="registerForm">
+      <label for="firstName">First Name</label>
+      <input type="text" id="firstName" name="firstName" placeholder="Enter First Name" required />
+
+      <label for="middleName">Middle Name</label>
+      <input type="text" id="middleName" name="middleName" placeholder="Enter Middle Name" required/>
+
+      <label for="lastName">Last Name</label>
+      <input type="text" id="lastName" name="lastName" placeholder="Enter Last Name" required/>
+
+      <label for="gender">Gender</label>
+      <select id="gender" name="gender" required>
+        <option value="">Select Gender</option>
+        <option value="male">Male</option>
+        <option value="female">Female</option>
+        <option value="other">Other</option>
+      </select>
+
+      <label for="phone" class="phone">Phone Number</label>
+      <input type="tel" id="phone" name="phone" pattern="[0-9]{10,15}" placeholder="Input Phone Number" required />
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" placeholder="Input Email Address"  required/>
+
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" placeholder="Input Password"  required/>
+
+      <label for="confirmPassword">Confirm Password</label>
+      <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm Password"  required/>
+
+      <button type="submit" value="submit">SUBMIT</button>
+    </form>
+  </div>
+
+  <script>
+  const form = document.getElementById('registerForm');
+  form .addEventListener('submit',function(e){
+    e.preventDefault()
+
+
+    const firstName = document.getElementById('firstName')
+    const middleName = document.getElementById('middleName')
+    const lastName = document.getElementById('lastName')
+    const phoneName = document.getElementById('phone')
+    const emailaddress = document.getElementById('email')
+    const password = document.getElementById('password')
+    const confirmPassword = document.getElementById('confirmPassword')
+
+    if (firstName.value === '' || middleName.value === '' || lastName.value === '' || password.value === '' || confirmPassword.value === '' || emailaddress.value === '' || phoneName.value === ''){
+      alert("All fields are required");
+      return;
+    }else if(password.value.length <= 5){
+      alert("password is too short");
+      return;
+    }else if(password.value !== confirmPassword.value){
+      alert("passwords does not match");
+      return;
+    }else{
+      alert("registration successful");
+      form.reset();
+    }
+
+  })
+</script>
+</body>
+</html>
+
+
+

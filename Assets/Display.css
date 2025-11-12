@@ -1,0 +1,159 @@
+/* span{
+    background-color: brown;
+    color: white;
+    width: 100%;
+    display: block;
+}
+h1{
+    background-color: aqua;
+    display: inline;
+}
+section{
+    min-height: 80vh;
+    background-color: silver;
+    display: flex;
+    gap: 10px;
+    padding: 10px;
+}
+.con{
+    display: flex;
+    flex: 1;
+    background-color: aquamarine;
+    border: 10px solid red;
+} 
+.cons{
+    display: flex;
+    flex: 2;
+    background-color: aquamarine;
+    border: 10px solid blue;
+}
+.section{
+    min-height: 100vh;
+    background-color: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.container{
+    background-color: white;
+    width: 600px;
+    gap: 10px;
+    display: flex;
+    flex-direction: column;
+}
+.top-card{
+    display: flex;
+    gap: 10px;
+}
+.red{
+    flex: 2;
+    background-color: red;
+    height: 200px;
+}
+.yellow{
+    flex: 1;
+    background-color: yellow;
+    height: 200px;
+    border-radius: 4px;
+}
+.bottom-card{
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 10px;
+    width: 100px;
+    height: auto;
+}
+.green{
+    background-color: green;
+    flex: 1;
+    border-radius: 4px;
+}
+.right-coloumn{
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.blue{
+    background-color: blue;
+    height: 100px;
+    border-radius: 4px;
+    gap: 10px;
+} */
+
+/* CLASS WORK */
+*{
+    box-sizing: border-box;
+}
+body{
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.flex-container{
+    display: flex;
+    flex-direction: column;
+    /* gap: 10px; */
+    padding: 0 10%;
+}
+
+.item{
+    padding: 20px;
+    /* font-size: 30px; */
+}
+
+.row{
+    display: flex;
+    flex-wrap: wrap;
+}
+
+/* ROW 1 style */
+
+.row-1 .item-1{
+    background-color: green;
+    flex: 2;
+}
+
+.row-1 .item-2{
+    background-color: blue;
+    flex: 4;
+}
+
+/* ROW 2 style */
+
+.row-2 .item-1{
+    background-color: yellow;
+    flex: 5;
+}
+
+.row-2 .item-2{
+    background-color: brown;
+    flex: 1;
+}
+
+/* ROW 3 styles */
+
+.row-3 .item-1{
+    background-color: teal;
+    flex: 1;
+}
+
+.row-3 .item-2{
+    background-color:purple;
+    flex: 1;
+}
+
+.row-3 .item-3{
+    background-color: orange;
+    flex: 1;
+}
+
+.row-3 .item-4{
+    background-color: red;
+    flex: 1;
+}

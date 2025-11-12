@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <title>Document</title>
+</head>
+<style>
+  body {
+    font-family: 'Arial', sans-serif;
+    background: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px;
+  }
+
+  .container {
+    background-color: #fff;
+    padding: 5px;
+    border-radius: 12px;
+    max-width: 400px;
+    width: 400%;
+  }
+
+  .container h3 {
+    font-size: 1.4em;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+  }
+
+  label {
+    display: block;
+    margin-top: 13px;
+    color: #444;
+  }
+
+  input[type="text"],
+  input[type="password"],
+  input[type="tel"],
+  select {
+    width: 100%;
+    padding: 15px;
+    margin-top: 10px;
+    border: 1px solid #ccc;
+    border-radius: 2px;
+    font-size: 1em;
+  }
+
+  input:focus,
+  select:focus {
+    border-color: red;
+    box-shadow: 0 0 8px rgba(0,123,255,0.2);
+  }
+
+  span {
+    padding: 12px;
+    background-color: white;
+    border-radius: 1px;
+    border: 1px solid #ccc;
+    border-right: none;
+    margin-top: 13px;
+  }
+
+  .phone-group {
+    display: flex;
+    align-items: center;
+  }
+
+  button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 30px;
+    background-color: red;
+    color: #fff;
+    border: none;
+    border-radius: 2px;
+    font-size: 1.0em;
+  }
+
+  button:hover {
+    background-color: red;
+  }
+
+  .redirect-login {
+    margin-top: 10px;
+    text-align: center;
+    font-size: 0.9em;
+  }
+
+  .redirect-login a {
+    color: red;
+    text-decoration: none;
+  }
+
+  .conditions {
+  margin-top: 10px;
+  font-size: 0.9em;
+  color: black;
+  text-align: justify;
+}
+
+.conditions a {
+  color: red;
+  text-decoration: underline;
+}
+
+</style>
+</head>
+<body>
+
+<div class="form-container">
+  <h3 class="name">
+    Create your free account
+    <svg width="20" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M3.7064 1.37064C3.99266 -0.0391283 6.00734 -0.0391278 6.2936 1.37064L6.34614 1.62938C6.48241 2.3005 7.10929 2.75595 7.78967 2.67817L8.05198 2.64818C9.48121 2.48479 10.1038 4.40086 8.85147 5.10875L8.62163 5.23868C8.02547 5.57567 7.78603 6.3126 8.07025 6.93565L8.17983 7.17586C8.77688 8.48464 7.14697 9.66884 6.08674 8.69657L5.89215 8.51813C5.38743 8.05528 4.61257 8.05528 4.10785 8.51813L3.91326 8.69657C2.85303 9.66884 1.22312 8.48464 1.82017 7.17586L1.92975 6.93564C2.21397 6.3126 1.97453 5.57567 1.37837 5.23868L1.14853 5.10875C-0.103781 4.40086 0.518788 2.48479 1.94802 2.64818L2.21033 2.67817C2.89071 2.75595 3.51759 2.3005 3.65386 1.62938L3.7064 1.37064Z" fill="#FF4D0F"/>
+    </svg>
+  </h3>
+  <form>
+
+    <label class="fullname">First Name and Last Name</label>
+    <input name="fullName" type="text" placeholder="Type your firstname and lastname" maxlength="256" title="Enter full name" autocomplete="fullName">
+
+    <label class="business">Your Business Name</label>
+    <input name="business_name" type="text" placeholder="Type your business name" maxlength="256" title="Type your business name" autocomplete="business_name">
+    
+    <label class="nationality">Country</label>
+    <select>
+      <option>Nigeria</option>
+      <option>Ghana</option>
+    </select>
+
+    <label class="phone_number">Phone Number</label>
+    <div class="phone-group">
+      <span>+234</span>
+      <input placeholder="901 2345 678" type="tel" maxlength="11" pattern="^[0-9]*$" title="Provide a valid phone number" autocomplete="tel" name="phone_number">
+    </div>
+
+    <label class="business">Your Business Email</label>
+    <input type="text" id="email" name="email" placeholder="Type your company email address" required />
+
+    <label class="password">Password</label>
+    <input type="password" id="password" name="password" placeholder="Enter a strong password" required />
+
+    <button type="submit">Create My Free Account</button>
+
+    <p class="redirect-login">
+      Already Have A Squad Account?   
+      <a class="loginlink" href="/login">Log in</a> 
+    </p>
+
+    <p class="conditions">
+        By Clicking Create Your Free Account? 
+        You have agreed to our <a href="/terms">Terms and Conditions</a>
+    </p>
+  </form>
+</div>
+    
+</body>
+</html>

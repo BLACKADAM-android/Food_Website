@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Document</title>
+    <link rel="stylesheet" href="pathlab.css">
+</head>
+<style>
+
+div .header{
+    background: skyblue;
+    margin: auto;
+    padding: 0;
+    font-size: 20px;
+  }
+
+  .topbar1{
+    padding: 1px;
+    color: black;
+    margin-left: 250px;
+    text-decoration: none;
+    align-items: center;
+    font-size: 20px;
+    text-align: left;
+    box-sizing: content-box;
+  }
+
+  .first_containerp {
+    padding: 5%;
+  }
+
+ .topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  padding: 10px 5%; 
+  background: #f0f0f0;
+  color: #333;
+  }
+
+.topbar div {
+  display: flex; 
+  gap: 20px; 
+}
+
+nav .logo1{
+  font-size: 8px;
+  font-weight: bold;
+  color: skyblue;
+}
+
+.logo1{
+  color: black;
+}
+
+.logo{
+  color: #00c2a8;
+  font-size: x-small;
+  padding: 0;
+}
+
+.logo a {
+  text-decoration: none;
+  color: #008080;
+}
+
+.topbar span {
+  font-size: 10px;
+  color: #555;
+}
+
+header .ctal {
+  padding: 8px;
+  background: transparent;
+  color: #00c2a8;
+  text-decoration: none;
+  border-radius: 40px;
+  border: 1px solid #00c2a8;
+  font-weight: bold;
+  text-align: end;
+}
+
+header .ctal:hover {
+  background-color: whitesmoke;
+}
+
+nav ul {
+  display: flex;
+  gap: 60px;
+}
+
+nav ul li {
+  color: skyblue;
+  margin: 1px;
+  font-family: Arial, sans-serif;
+  font-size: 23.5px;
+}
+
+.first_container{
+  border-radius: 8px;
+}
+
+nav ul li:hover {
+  color: skyblue;
+}
+
+nav .header {
+  padding: 0;
+  background-color: skyblue;
+  text-align: center;
+  font-size: 100px;
+  color: white ;
+}
+
+.alo1{
+  gap: 0;
+  padding: 1px;
+  display: flex;
+  background: blanchedalmond;
+  color: #00c2a8;
+  text-decoration: none;
+  font-size: 20.6px;
+}
+
+.second_container{
+  max-width: 40px ;
+  border-radius: 1px;
+}
+
+.second_container {
+  align-items: center;
+  margin-bottom: 10px;
+  padding: 60px;
+  justify-content: space-between;
+  background: #f9fbfd;
+  display: contents;
+}
+
+.first_container{
+  max-width: 30%;
+  margin: 1px;
+  padding: 100px;
+  background: #fafafa;
+  text-align: start;
+  
+}
+
+.expert{
+  width: 80%;
+}
+
+section .second_container{
+  font-size: 10px;
+  margin-bottom: 150px;
+  color: #333;
+  text-align: center;
+  font-display: content;
+}
+
+.expert{
+  font-size: 36px;
+  text-shadow: 4px 3px 6px darkblue;
+  text-align: start;
+  color: black;
+}
+
+.path{
+  text-align-last: start;
+  font-size: xx-small;
+  color: skyblue;
+  width: 250px;
+}
+
+.lab{
+  color: darkgrey;
+  text-align: start;
+  font-size: 10px;
+  width: 400px;
+}
+
+.pro {
+  color: deepskyblue;
+  text-align: center;
+  font-size: 10px;
+  margin-bottom: 10px;
+  width: 400;
+}
+
+.ama {
+  color: #001a49;
+  font-size: 40px;
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.patho {
+  color: darkgrey;
+  font-size: 14px;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.bnt{
+  padding: 10px;
+  display: inline;
+  justify-content: end;
+  background-color: deepskyblue;
+  margin: 3px;
+  border-radius: 100px;
+  width: 45%;
+  color: white;
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.btn{
+  padding: 10px;
+  display: inline;
+  justify-content: end;
+  background-color: darkblue;
+  margin: 3px;
+  border-radius: 100px;
+  width: 45%;
+  color: white;
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.bnt:hover {
+  background-color: deepskyblue;
+}
+
+.btn:hover{
+  background-color: darkblue;
+}
+
+section:nth-child(even){
+  max-width: 500px;
+  margin:  1%;
+  padding: 150px;
+  background-color: #fafafa;
+  border-radius: 8px;
+  box-shadow: 4px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+section:nth-child(0dd){
+  font-size: 1.1em;
+  margin-bottom: 10px;
+  color: #444;
+}
+
+.container {
+  display: flex;
+  gap: 40px;
+  padding: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+.con {
+  border-radius: 10px;
+  padding: 25px;
+  background: #f9f9f9;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  text-align: left; 
+}
+
+.con {
+  flex: 0 0 auto;
+  width: 200px;
+  padding: 25px;
+  background: white;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.highlight{
+  background: #00c2a8;
+  color: #fff;
+}
+
+.highlight h4,
+.highlight p,
+.highlight a {
+  color: #fff;
+}
+
+.con h4 {
+  font-size: 18px;
+  color: #001a49;
+  margin-bottom: 10px;
+}
+
+.con p {
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 15px;
+}
+
+.con a {
+  text-decoration: none;
+  color: #00c2a8;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.con2{
+   border-radius: 10px;
+  padding: 9px;
+  background: #f9f9f9;
+  text-align: left;   
+}
+
+.div a{
+  color: white;
+}
+
+nav .alo { 
+  text-align: right;
+  gap: 0;
+  padding: 1px;
+  display: flex;
+  background: blanchedalmond;
+  color: black;
+  text-decoration: none;
+  font-size: 14.1px;
+}
+
+.con1{
+  padding: 10px;
+  background-color: #00c2a8; 
+}
+
+.header1{
+  font-family: sans-serif;
+  box-shadow: none;
+  font-size: medium;
+  display: flexbox;
+  border: #f9f9f9;
+  font-weight: bolder;
+  border-right: 200px;
+}
+
+
+
+</style>
+    
+<body>
+
+  <header>
+
+  <div class="topbar1">
+    <div>
+        <div class="logo1">Patholab</div>
+        <div class="logo">Laboratory</div>
+        <div class="topbar1">
+          <span class="con2">call: +333 123 456 11</span>
+          <span class="con2">Mon - Fri: 8Am -8Pm</span>
+          <span class="con2">336 Utah City Centre</span>
+        
+    <a href="#" class="ctal">Request Home Collection</a>
+  </div>
+  
+    <nav class="header">
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Page</a></li>
+        <li><a href="#">Service</a></li>
+        <li><a href="#">contact</a></li>
+        <li><a href="#">Pages</a></li>
+        <li><a href="#">Element</a></li>
+        <li><a href="#">Blog</a></li>
+      <div class="header">
+        <span class="alo">Call & Book Lab Visits </span>
+        <span class="alo1">+234 567 899</span>
+       </div>
+     </div>
+    </ul>
+    </nav>
+
+        <section class="header1">
+          
+            <p class="path">Patholab Laboratory Is A Full Clinical Lab</p>
+            <p class="expert">Dedicated Experts Committed To Provide Accurate Results</p>
+            <p class="lab">We Have world class pathologists & lab assistants. We are equipped with the best Laboratory & reaggents. We ensure best quality findings.</p>
+            <button class="bnt">Get Patholab Services</button>
+            <button class="btn">Book A Home Collection</button> <img  class="header" src="Asset/Screenshot_20250928-225616.png" alt="scientist">
+        </section>
+   </div>
+        <section class="second_container">
+          <p class="pro">Promising best quality services</p>
+          <p class="ama">Our amazing services</p>
+          <p class="patho">we have world class pathologists & lab assistants. We are equipped with the best laboratory machinery and reaggents. We ensure best quality findings.</p>
+
+        <div class="container">
+
+          <div class="con">
+          <h4>General Pathology</h4>
+          <p>Patholab's Complete Care Geno to idetify Dna Variant Specific to provide...</p>
+          <a href="#">READ MORE </a>
+          </div>
+          <div class="con">
+            <h4>Vaccine Research</h4>
+            <p>Patholab's Complete Care Geno to idetify Dna Variant Specific to provide...</p>
+            <a href="#">READ MORE </a>
+          </div>
+          <div class="con">
+            <h4>Health Checkup</h4>
+            <p>Patholab's Complete Care Geno to idetify Dna Variant Specific to provide...</p>
+            <a href="#">READ MORE </a>
+          </div>
+          <div class="con">
+            <h4>Lab Managment</h4>
+            <p>Patholab's Complete Care Geno to idetify Dna Variant Specific to provide...</p>
+            <a href="#">READ MORE </a>
+          </div>
+          <div class="con">
+            <div class="con1">
+            <h4>Clinical Research</h4>
+            <p>Patholab's Complete Care Geno to idetify Dna Variant Specific to provide...</p>
+            <div class="div"><a  href="#">READ MORE </a></div>
+          </div>
+          </div>
+        </section>
+    </header>
+</body>
+</html>

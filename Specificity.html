@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=h1, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #title{
+            color: black;
+        }
+
+        /* Attributes Selector*/
+        h1[align]{
+            color: green;
+        }
+
+        /* Class Selector */
+        .title{
+            color: blue;
+        }
+
+        /* Element Selector */
+        h1{
+            color: red !important;
+        }
+
+        /* Table styling */
+        table{
+            border-collapse: collapse;
+          /* height: 200px; */ 
+            width: 20%;
+            transition: 4s width 6s;
+        }
+        tr, 
+        td, 
+        th{
+            border: 1px dotted blue;
+        }
+
+        /* pseudo class Styling */
+         tbody tr:nth-child(odd):hover{
+            background-color: plum;
+        }
+
+         tbody tr:nth-child(odd):hover{
+            background-color: beige;
+            color: plum;
+         }
+
+        tbody tr:nth-child(odd):hover{
+            background-color: beige;
+            color: plum;
+        }
+        tbody tr:nth-child(even):hover{
+            background-color: beige;
+            color: plum;
+        }
+
+        table:hover{
+           /* height: 300px; */
+            width: 50%;
+        }
+        button{
+            background-color: violet;
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            width: 200%;
+            transform: rotate(360);
+        }
+
+        button:hover{
+            /* width= 50% */
+            width: 50%;
+            transform: rotate(180deg);
+            transition: transform 3s;
+        }
+
+         
+    </style>
+</head>
+<body>
+    <h1 class="title" id="title" align="center">Pros And Cons Of Genetically Modified Organisms (GMOs)</h1>
+
+    <!-- <h2>Pros</h2>
+    <ul>
+        <li>Increased crop yields</li>
+        <li>Resistance to pests and diseases</li>
+        <li>Enhanced nutritional content</li>
+    </ul> -->
+    <button>Hello Guys</button>
+
+    <!-- Student Record -->
+     <table>
+        <thead>
+            <th>Id</th>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Gender</th>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td>1</td>
+                <td>shola Aina</td>
+                <td>24</td>
+                <td>Male</td>
+            </tr>
+
+            <tr>
+                <td>2</td>
+                <td>Bolu Jaye</td>
+                <td>18</td>
+                <td>Female</td>
+            </tr>
+
+            <tr>
+                <td>3</td>
+                <td>Chukuemeka Idris</td>
+                <td>28</td>
+                <td>Male</td>
+            </tr>
+        </tbody>
+     </table>
+    
+</body>
+</html>

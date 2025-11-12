@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <title>Document</title>
+</head>
+<body>
+
+    <style>
+      /* Reset & Base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: #f8fbfd;
+  color: #333;
+  line-height: 1.6;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Header */
+header {
+  background: #ffffff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 50px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+header .logo {
+  font-size: 22px;
+  font-weight: 700;
+  color: #0abde3;
+}
+
+header nav ul {
+  display: flex;
+  gap: 25px;
+  list-style: none;
+}
+
+header nav ul li a {
+  color: #333;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+header nav ul li a:hover {
+  color: #0abde3;
+}
+
+/* Hero Section */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 80px 50px;
+  background: #f0faff;
+}
+
+.hero-text {
+  max-width: 50%;
+}
+
+.hero-text h1 {
+  font-size: 42px;
+  color: #002147;
+  margin-bottom: 20px;
+  line-height: 1.2;
+}
+
+.hero-text p {
+  font-size: 16px;
+  color: #666;
+  margin-bottom: 30px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 15px;
+}
+
+.btn {
+  padding: 12px 25px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.btn-primary {
+  background: #0abde3;
+  color: white;
+}
+
+.btn-primary:hover {
+  background: #0893b5;
+}
+
+.btn-secondary {
+  background: #2d3ecb;
+  color: white;
+}
+
+.btn-secondary:hover {
+  background: #1f2aa3;
+}
+
+.hero img {
+  max-width: 45%;
+  border-radius: 10px;
+}
+
+/* Services Section */
+.services {
+  text-align: center;
+  padding: 80px 50px;
+  background: white;
+}
+
+.services h2 {
+  font-size: 32px;
+  color: #002147;
+  margin-bottom: 10px;
+}
+
+.services p {
+  font-size: 15px;
+  color: #666;
+  margin-bottom: 50px;
+}
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+}
+
+.service-card {
+  background: #f8fbfd;
+  padding: 25px;
+  border-radius: 12px;
+  text-align: center;
+  transition: 0.3s ease;
+  border: 1px solid #e0e0e0;
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0px 6px 18px rgba(0,0,0,0.08);
+}
+
+.service-card.active {
+  background: #0abde3;
+  color: white;
+}
+
+.service-card h3 {
+  margin: 15px 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.service-card p {
+  font-size: 14px;
+  color: #666;
+}
+
+.service-card.active p {
+  color: white;
+}
+
+.service-card a {
+  display: inline-block;
+  margin-top: 15px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #0abde3;
+}
+
+.service-card.active a {
+  color: white;
+}
+    </style>
+   
+  <!-- Header -->
+  <header>
+    <div class="logo">Patholab</div>
+    <nav>
+      <ul>
+        <li><a href="#">Pages</a></li>
+        <li><a href="#">Services</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Dedicated Experts Committed to Provide Accurate Results</h1>
+      <p>We have world-class pathologists & lab assistants. We are equipped with best laboratory machinery & reagents. We ensure best quality findings.</p>
+      <div class="hero-buttons">
+        <a href="#" class="btn btn-primary">Get Patholab Services</a>
+        <a href="#" class="btn btn-secondary">Book A Home Collection</a>
+      </div>
+    </div>
+    <img src="doctor.png" alt="Lab Expert">
+  </section>
+
+  <!-- Services Section -->
+  <section class="services">
+    <h2>Our amazing Services</h2>
+    <p>We have world class pathologists & Lab assistants. We are equipped with best laboratory machinery & reagents. We ensure best quality findings.</p>
+
+    <div class="service-grid">
+      <div class="service-card">
+        <h3>General Pathology</h3>
+        <p>Patholab's Complete Care Gene to identify DNA variant specific to provide…</p>
+        <a href="#">Read More →</a>
+      </div>
+
+      <div class="service-card">
+        <h3>Vaccine Research</h3>
+        <p>Patholab's Complete Care Gene to identify DNA variant specific to provide…</p>
+        <a href="#">Read More →</a>
+      </div>
+
+      <div class="service-card">
+        <h3>Health Checkup</h3>
+        <p>Patholab's Complete Care Gene to identify DNA variant specific to provide…</p>
+        <a href="#">Read More →</a>
+      </div>
+
+      <div class="service-card">
+        <h3>Lab Management</h3>
+        <p>Patholab's Complete Care Gene to identify DNA variant specific to provide…</p>
+        <a href="#">Read More →</a>
+      </div>
+
+      <div class="service-card active">
+        <h3>Clinical Research</h3>
+        <p>Patholab's Complete Care Gene to identify DNA variant specific to provide…</p>
+        <a href="#">Read More →</a>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

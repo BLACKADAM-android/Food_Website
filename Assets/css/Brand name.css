@@ -1,0 +1,143 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+}
+
+.header {
+    background-color: purple;
+    padding: 10px;
+    width: 100%;
+    height: 80px;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-areas: "brd brd . . nav nav nav nav nav nav nav nav";
+    align-items: center;
+    position: fixed;
+    top: 0px;
+    z-index: 3000;
+}
+
+.nav {
+    grid-area: nav;
+    /* background-color: lightblue; */
+}
+
+.brd {
+    grid-area: brd;
+    /* background-color: lightgreen; */
+    margin: 0;
+    font-family: "Dancing Script", cursive;
+    color: white;
+    font-size: 30px;
+}
+
+.nav ul {
+    justify-self: flex-end;
+    display: flex;
+    list-style: none;
+    column-gap: 10px;
+    padding: 0;
+}
+
+.nav ul li a {
+    text-decoration: none;
+    color: white;
+}
+
+/* main section */
+main {
+    padding: 10px;
+    width: 100%;
+    position: relative;
+    top: 80px;
+    display: grid;
+    /* 12 columns grid system */
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-areas: "mc mc mc mc mc mc mc mc mc as as as";
+    gap: 10px;
+}
+.main-content {
+    grid-area: mc;
+    display: grid;
+    /* 8 columns grid system */
+    grid-template-columns: repeat(8, 1fr);
+    grid-template-areas: "ab ab ab ab ab ab lg lg"
+                         "pr1 pr1 pr2 pr2 pr3 pr3 pr3 pr3"
+                         "sr1 sr1 sr2 sr2 sr3 sr3 sr4 sr4"
+                         "ft ft ft ft ft ft ft ft";
+    gap: 10px;
+}
+.sidebar {
+    padding: 10px;
+    position: sticky;
+    right: 0;
+    top: 80px;
+    height: calc(100vh - 80px);
+    overflow-y: auto;
+    grid-area: as;
+    background-color: lightseagreen;
+    scrollbar-width: none; /* Firefox */
+}
+.sidebar::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
+}
+
+/* main content styles */
+.ab {
+    padding: 10px;
+    grid-area: ab;
+    background-color: lightgray;
+}
+.lg{
+    padding: 10px;
+    grid-area: lg;
+    background-color: lightpink;
+}
+
+.pr1 {
+    padding: 10px;
+    grid-area: pr1;
+    background-color: lightyellow;
+}
+.pr2 {
+    padding: 10px;
+    grid-area: pr2;
+    background-color: lightcyan;
+}
+.pr3 {
+    padding: 10px;
+    grid-area: pr3;
+    background-color: lightgoldenrodyellow;
+}
+
+.sr1 {
+    padding: 10px;
+    grid-area: sr1;
+    background-color: lightsteelblue;
+}
+.sr2 {
+    padding: 10px;
+    grid-area: sr2;
+    background-color: lightblue;
+}
+.sr3 {
+    padding: 10px;
+    grid-area: sr3;
+    background-color: lightsalmon;
+}
+.sr4 {
+    padding: 10px;
+    grid-area: sr4;
+    background-color: lightgoldenrodyellow;
+}
+
+.ft {
+    padding: 10px;
+    grid-area: ft;
+    background-color: lightgreen;
+    text-align: center;
+}

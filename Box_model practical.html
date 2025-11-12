@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+     <style>
+
+    body {
+      margin: 0;
+      padding: 100px;
+      background: blueviolet;
+      font-family: sans-serif;
+    }
+
+    .frame {
+      width: 700px;         
+      height: 200px;
+      margin: 0 auto;
+      display: flexbox;
+      place-items: center;
+    }
+
+    .grid {
+      width: 60%;
+      height: 150%;
+      display: grid; 
+      gap: 11px;                     
+    }
+
+    .orange { grid-area: 1 / 1 / 2 / 2; background: #e64a2b; }
+    .yellow { grid-area: 1 / 2 / 2 / 3; background: #f6b018; }
+    .green  { grid-area: 2 / 1 / 4 / 2; background: #10a44a; }
+    .blue1  { grid-area: 2 / 2 / 3 / 3; background: #26b7ff; }
+    .blue2  { grid-area: 3 / 2 / 4 / 3; background: #26b7ff; }
+
+    .grid > div {
+      border-radius: 2px;
+      box-shadow: none;
+      outline: 5px solid #151718;
+      box-sizing: border-box;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <div class="grid">
+      <div class="orange"></div>
+      <div class="yellow"></div>
+      <div class="green"></div>
+      <div class="blue1"></div>
+      <div class="blue2"></div>
+    </div>
+  </div>
+</body>
+</html>

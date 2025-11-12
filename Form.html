@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Document</title>
+</head>
+
+<body>
+    <h3>Efcc Recruitment form</h3>
+    <form>
+        <input type="text" name="firstname" placeholder="First Name" minlength="3" maxlength="20"><br>
+        <input type="text" name="middlename" placeholder="Middle Name"><br>
+        <input type="text" name="lastname" placeholder="Last Name"><br>
+
+        <input type="tel" name="phone" placeholder="Phone No." required pattern="/[0-9]{10}"><br>
+        <input type="text" name="address" placeholder="Address"><br>
+        <input type="email" name="email" placeholder="Email Address"><br>
+
+        <h5>Date of birth</h5>
+        <input type="date" name="dob" placeholder="Date of birth" min="2000-01-01" max="2025-12-31"><br>
+        <input type="number" name="age" placeholder="Age (e.g 20,30,40)" step="1" min="18" max="50"><br>
+
+        <h5>Nationality</h5>
+        <select name="nationality" multiple><br>
+            <option value="ng">Nigerian</option><br>
+            <option value="gh" selected>Ghanian</option><br>
+        </select>
+
+        <h5>Gender</h5>
+        <label>
+            Female
+            <input type="radio" value="fm" name="gender">
+        </label>
+        <label>
+            Male
+            <input type="radio" value="m" name="genger">
+        </label>
+
+        <h5>Pasword</h5>
+        <input type="password" name="password" placeholder="Password">
+
+        <h5>Passport</h5>
+        <input type="file" name="passport" required accept=".png,.jpg,.gif,.pdf"><br>
+
+        <h5>Profession</h5>
+        <label> 
+            Plumber
+            <input type="checkbox" value="plumber" name="prof">
+        </label>
+        <label>
+            Trader
+            <input type="checkbox" value="trader" name="prof">
+        </label>
+        <label>
+            Project Manager
+            <input type="checkbox" value="projectmanager" name="prof" checked>
+        </label>
+        <label>
+            Student
+            <input type="checkbox" value="student" name="prof" checked>
+        </label>
+        <br><br>
+        <input type="submit" value="Register">
+    </form>
+</body>
+
+</html>

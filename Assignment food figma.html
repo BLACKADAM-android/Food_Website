@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Replica — Restaurant</title>
+  <style>
+    /* Reset-ish */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html,body { height: 100%; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial; color: #111; }
+
+    /* page container */
+    .site {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: #fff;
+    }
+
+    /* top thin info strip */
+    .top-strip {
+      background: #f5f5f5;
+      font-size: 12px;
+      color:#333;
+      border-bottom: 1px solid #e6e6e6;
+    }
+    .top-strip .inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 6px 18px;
+      display:flex;
+      gap:12px;
+      justify-content: space-between;
+      align-items:center;
+    }
+    .top-left { display:flex; gap:16px; align-items:center; }
+    .top-right { display:flex; gap:10px; align-items:center; }
+
+    /* header / nav */
+    header {
+      background: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      padding: 12px 18px;
+      gap: 20px;
+    }
+
+    /* logo */
+    .logo {
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-weight:700;
+      font-size:18px;
+    }
+    .logo .icon {
+      width:28px; height:20px; background: linear-gradient(135deg,#00c2a8,#006b9a);
+      border-radius:3px;
+    }
+
+    /* nav links */
+    nav ul {
+      list-style:none;
+      display:flex;
+      gap:18px;
+      align-items:center;
+      font-size:15px;
+    }
+    nav a { color:#333; text-decoration:none; padding:6px 8px; }
+    nav a.active {
+      border-bottom: 3px solid #000;
+      padding-bottom:3px;
+    }
+
+    /* right controls */
+    .controls {
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .search {
+      border:1px solid #ddd;
+      padding:6px 10px;
+      border-radius:20px;
+      font-size:14px;
+      min-width:160px;
+    }
+    .btn {
+      padding:8px 14px;
+      border-radius:6px;
+      border:1px solid #000;
+      background:#000;
+      color:#fff;
+      font-weight:600;
+      text-decoration:none;
+      display:inline-block;
+      white-space:nowrap;
+    }
+
+    /* HERO */
+    .hero {
+      background: #9b9b9b; /* grey background like screenshot */
+      color: #fff;
+      height: 520px;
+      display:flex;
+      align-items:center;
+      position:relative;
+      overflow:hidden;
+    }
+    .hero .content {
+      max-width: 700px;
+      padding: 60px 18px;
+    }
+    .eyebrow { color: rgba(255,255,255,0.85); margin-bottom:18px; font-size:16px; }
+    .hero h1 {
+      font-size:44px;
+      line-height:1.05;
+      margin-bottom:14px;
+      font-weight:600;
+    }
+    .hero p.lead { color: rgba(255,255,255,0.85); margin-bottom:22px; }
+    .hero .actions { display:flex; gap:12px; }
+    .btn-outline {
+      padding:10px 16px;
+      border-radius:6px;
+      border:1px solid rgba(255,255,255,0.7);
+      background: transparent;
+      color: #fff;
+      text-decoration:none;
+      font-weight:600;
+    }
+
+    /* Below hero - Welcome section */
+    .section {
+      padding: 64px 18px;
+    }
+    .welcome {
+      display:grid;
+      grid-template-columns: 1fr 520px;
+      gap: 48px;
+      align-items:center;
+      max-width:1200px;
+      margin: 0 auto;
+    }
+    .welcome .text h2 {
+      font-size:26px;
+      margin-bottom:20px;
+      font-weight:800;
+    }
+    .welcome .text p { color:#444; line-height:1.6; margin-bottom:14px; font-size:14px; }
+    .welcome .text .small-btn {
+      margin-top: 18px;
+      display:inline-block;
+      padding:8px 12px;
+      border-radius:6px;
+      border:1px solid #111;
+      background:transparent;
+      color:#111;
+      text-decoration:none;
+    }
+
+    .welcome .photo {
+      display:flex;
+      justify-content:center;
+    }
+    .image-card {
+      background: #ffd84a; /* yellow plate background vibe */
+      padding: 18px;
+      border-radius:6px;
+      width:100%;
+      max-width:520px;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.08);
+    }
+    .image-card img {
+      display:block;
+      width:100%;
+      height:auto;
+      border-radius:4px;
+      object-fit:cover;
+    }
+    
+    .about-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 50px;
+      max-width: 1200px;
+      margin: 80px auto;
+      padding: 0 20px;
+    }
+
+    .about-image {
+      display: flex;
+      justify-content: center;
+    }
+
+    .about-image img {
+      width: 100%;
+      max-width: 520px;
+      border-radius: 10px;
+      object-fit: cover;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    }
+
+    .about-text h2 {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .about-text p {
+      font-size: 15px;
+      color: #444;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .about-text a {
+      display: inline-block;
+      padding: 10px 18px;
+      border: 1px solid #111;
+      border-radius: 6px;
+      background: transparent;
+      color: #111;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    .about-text a:hover {
+      background: #111;
+      color: #fff;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .about-section {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .about-text {
+        max-width: 600px;
+        margin: 0 auto;
+      }
+    }
+
+    /* responsive */
+    @media (max-width: 980px) {
+      .hero { height: 420px; }
+      .welcome { grid-template-columns: 1fr; gap:26px; }
+      .image-card { max-width:100%; }
+    }
+    @media (max-width: 640px) {
+      .nav-inner { padding:8px 12px; }
+      nav ul { display:none; } /* simplified mobile nav for this demo */
+      .search { display:none; }
+      .hero h1 { font-size:34px; }
+      .hero { height:360px; }
+      .top-strip .inner { padding:6px 12px; font-size:11px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="site">
+
+    <!-- Top info strip -->
+    <div class="top-strip" role="region" aria-label="contact strip">
+      <div class="inner">
+        <div class="top-left">
+          <div>Email: info@ddsgnr.com</div>
+          <div>Phone: 956 742 455 678</div>
+          <div>Opening Hours — Mon - Fri 8:00am to 9:00pm</div>
+        </div>
+        <div class="top-right">
+          <div>Social: FB · IG · TW</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Header / nav -->
+    <header>
+      <div class="nav-inner">
+        <div style="display:flex; gap:20px; align-items:center;">
+          <div class="logo" aria-hidden="true">
+            <div class="icon"></div>
+            Ddsgnr
+          </div>
+
+          <nav>
+            <ul>
+              <li><a href="#" class="active">Home</a></li>
+              <li><a href="#">About Us</a></li>
+              <li><a href="#">Menu</a></li>
+              <li><a href="#">Contact Us</a></li>
+              <li><a href="#">Achievements</a></li>
+            </ul>
+          </nav>
+        </div>
+
+        <div class="controls">
+          <input class="search" type="search" placeholder="Search" aria-label="Search site">
+          <a class="btn" href="#book">Book a table</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" role="banner" aria-label="hero">
+      <div class="content">
+        <div class="eyebrow">Experience the real</div>
+        <h1>Experience the real<br/>taste of <strong>Best Dishes</strong></h1>
+        <p class="lead">Experience the real taste of Dishes</p>
+
+        <div class="actions">
+          <a href="#book" class="btn-outline">Book a table</a>
+          <a href="#" class="btn-outline">Order Online</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Welcome section -->
+    <section class="section">
+      <div class="welcome">
+        <div class="text">
+          <h2>Welcome to Our <br/>Resturant</h2>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse varius enim in eros elementum tristique. Duis cursus, mi quis viverra ornare, eros dolor interdum nulla, ut commodo diam libero vitae erat.</p>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse varius enim in eros elementum tristique. Duis cursus, mi quis viverra ornare, eros dolor interdum nulla, ut commodo diam libero vitae erat.</p>
+          <a class="small-btn" href="#book">Book a table</a>
+        </div>
+
+        <div class="photo">
+          <div class="image-card" role="img" aria-label="dish image">
+            <!-- using the image path you provided; replace if needed -->
+            <img src="/mnt/data/Screenshot_20251014-212259.jpg" alt="Dish close up">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section">
+    <div class="about-image">
+      <img src="/mnt/data/Screenshot_20251019-205447.jpg" alt="Stack of pancakes with syrup">
+    </div>
+
+    <div class="about-text">
+      <h2>About Us</h2>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse varius enim in eros elementum tristique. Duis cursus, mi quis viverra ornare, eros dolor interdum nulla, ut commodo diam libero vitae erat.</p>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse varius enim in eros elementum tristique. Duis cursus, mi quis viverra ornare, eros dolor interdum nulla, ut commodo diam libero vitae erat.</p>
+      <a href="#book">Book a table</a>
+    </div>
+  </section>
+
+  </div>
+
+  <script>
+    // tiny script to mark clicked nav as active (demo only)
+    document.querySelectorAll('nav a').forEach(a=>{
+      a.addEventListener('click', e=>{
+        document.querySelectorAll('nav a').forEach(x=>x.classList.remove('active'));
+        a.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+
+    <style>
+        body {
+          font-family: Arial, sans-serif;
+          /* background-color: #f0f4f8; */
+          margin: 10px;
+          background-image: url(Asset/Building.jpg);
+          padding: 20px;
+          display: grid;
+          justify-content: center;
+          align-items: center;
+          height: 150vh;
+        }
+    
+        .login_squad{
+          padding: 50px;
+          width: 500px;
+        }
+        
+        .login_squad h1{
+          text-align: center; 
+          margin-bottom: 10px;
+          color: #333;
+        }
+    
+        .input-group {
+          margin-bottom: 20px;
+        }
+    
+        label {
+          display: block;
+          margin-bottom: 1px;
+          font-weight: bold;
+          color: #555;
+        }
+    
+        input[type="text"],
+        input[type="password"] {
+          width: 120%;
+          padding: 15px;
+          border: 1px solid #ccc;
+          border-radius: 4px;
+          box-sizing: border-box;
+        }
+    
+        button {
+          width: 120%;
+          padding: 12px;
+          background-color: #333;
+          color: #fff;
+          border: none;
+          border-radius: 4px;
+          font-size: 16px;
+          cursor: pointer;
+        }
+    
+        button:hover {
+          background-color: #555;
+        }
+    
+        .Forgotyourpassword {
+          display: block;
+          text-align: right;
+          margin-top: 20px;
+          font-size: 0.9em;
+          color:  red;
+          text-decoration: none;
+        }
+        
+      </style>
+    </head>
+    <body>
+
+      <div class="login_squad">
+          <h1>Log in</h1>
+        <form action="/submit-login" method="POST" id="login">
+          <div class="input-group">
+            <label for="username">User Name</label>
+            <input type="text" id="" name="username" placeholder="@User name" required />
+          </div>
+          <div class="input-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Input password" required />
+            <input type="text" id="remember-me" name="remember-me" placeholder="Remember Me" />
+            <input type="checkbox" id="remember-me-checkbox" name="remember-me-checkbox" />
+            <label for="remember-me-checkbox"> Remember Me</label>
+            
+          </div>
+          <button type="submit">Login</button>
+          <p class="redirect-login-signup">
+              Don't have a
+              login?&nbsp;
+          <a class="loginlink" href="/signin">Create account</a>
+          </p>
+        </form>
+          <p>
+              Forgot your password?
+          <a class="forgot-password" href="/reset-password-request">Reset your password</a>
+          </p>
+
+
+          <script>
+            document.getElementById('login').addEventListener('submit', function(event) {
+              event.preventDefault(); // Prevent the default form submission
+              
+              // Get the username and password values
+              const username = document.getElementsByName('username')[0].value;
+              const password = document.getElementsByName('password')[0].value;
+              
+              // Simple validation (you can expand this as needed)
+              if(username === '' || password === '') {
+                alert('Please fill in both fields.');  
+                return;
+              }
+
+              // Here you would typically send the data to the server
+              // For demonstration, we'll just log it to the console
+              console.log('Username:', username);
+              console.log('Password:', password);
+              
+              // You can add your AJAX request here to submit the form data
+              
+              alert('Login form submitted! (Check console for details)');
+            });
+          </script>
+          
+</body>
+</html>

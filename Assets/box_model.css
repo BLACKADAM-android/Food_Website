@@ -1,0 +1,15 @@
+        *{
+    box-sizing: border-box;
+}
+
+#box{
+    width: 350px;
+    margin: 0;
+    padding: 50px;
+    border: 50px solid red;
+}
+
+h2{
+    width: 100px;
+    background-color: blue;
+}
